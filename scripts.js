@@ -25,13 +25,15 @@
 const todoList = [
   // Hér er hægt að fjarlægja komment til að hafa nokkur verkefni í byrjun
   // Ekki skila með þessu inni.
-  // { text: "Læra CSS", finished: true },
-  // { text: "Læra JavaScript", finished: false },
-  // { text: "Búa til verkefnalista", finished: false },
-];
+  { text: "Læra CSS", finished: true },
+  { text: "Læra JavaScript", finished: false },
+  { text: "Búa til verkefnalista", finished: false },
+]; 
 
 //------------------------------------------------------------------------------
 // Föll sem vinna með verkefnalistann
+
+console.log('halló frá scripts.js')
 
 /**
  * Búa til verkefni og bæta því aftast í verkefnalistann.
@@ -39,14 +41,24 @@ const todoList = [
  * @returns {number} Ný stærð verkefnalistans.
  */
 function createTodoItem(input) {
-  /* TODO útfæra */
+  if (typeof input === 'string'){
+    const item = {
+    "text": input,
+    "finished": false,
+    };
+    return todoList.push(item);
+  }
+  console.error('input verðue að vera strengur, en var', typeof input)
+  return -1
 }
 
 /**
  * Birtir verkefnalistann í console.
  */
 function list() {
-  /* TODO útfæra */
+  for (const todoItem of todoList) { 
+    console.log(todoItem.text, 'er', todoItem.finished ? 'búið' : 'ekki búið')
+  }
 }
 
 /**
@@ -56,26 +68,58 @@ function list() {
  * @returns {boolean} - `true` ef breyting tókst, annars `false`.
  */
 function toggleFinished(index) {
-  /* TODO útfæra */
+  if (typeof index !== 'number' || index < 0 || index >= todoList.lenght) {
+    console.error('Ógilt index:', index)
+    return false;
+  }
+
+  const item = todoList[index]
+  item.finished = !item.finished
+
+  console.log(`Verkefnið "${item.text}" er nú ${item.finished ? 'búið' : 'ekki búið'}.`)
+  return true
 }
 
 /**
  * Skrifar út stöðu verkefnalistans í console.
  */
 function stats() {
-  /* TODO útfæra */
+  if (todoList.length === 0) {
+    console.log('Engin verkefni í listanum.')
+    return
+  }
+  let finished = 0;
+  for (const item of todoList) {
+    if (item.finished) finished++;
+  }
+  const unfinished = todoList.length - finished
+  console.log(`Kláruð: ${finished}, ókláruð: ${unfinished}`)
 }
 
 /**
  * Tæma verkefnalistann.
  */
 function clear() {
-  /* TODO útfæra */
+  if (todoList.length === 0) {
+    console.log('Listinn er þegar tómur.')
+    return
+  }
+  if (!confirm('Viltu eyða öllum kláruðum verkefnum?')) {
+    console.log('Hætt við hreinsun.')
+    return
+  }
+  for (let i = todoList.length - 1; i >= 0; i--) {
+    if (todoList[i].finished) todoList.splice(i, 1)
+  }
+  console.log('Kláruðum verkefnum hefur verið eytt.')
+}
 }
 
 /**
  * Leiðbeint ferli til að bæta verkefnum við, sýnir síðan lista og stöðu.
  */
 function start() {
-  /* TODO útfæra */
+  while (true) {
+    
+  }
 }
